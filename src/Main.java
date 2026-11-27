@@ -9,6 +9,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Scanner;
 
 
 
@@ -56,11 +57,36 @@ public class Main {
         return text.isEmpty() ? fallback : text;
     }
 
-
-
-
     public static void main(String[] args) {
-        String url = "https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=138810";
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (true) {
+                System.out.println("\nPurdue Sports Dashboard");
+                System.out.println("1. Purdue Men's Basketball");
+                System.out.println("2. Purdue Football");
+                System.out.println("0. Exit");
+                System.out.print("Choose an option: ");
+
+                if (!scanner.hasNextLine()) {
+                    return;
+                }
+
+                String choice = scanner.nextLine().trim();
+
+                if (choice.equals("1")) {
+                    showNextHomeGame("138810");
+                } else if (choice.equals("2")) {
+                    showNextHomeGame("136942");
+                } else if (choice.equals("0")) {
+                    return;
+                } else {
+                    System.out.println("Please enter 1, 2, or 0.");
+                }
+            }
+        }
+    }
+
+    private static void showNextHomeGame(String teamId) {
+        String url = "https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=" + teamId;
 
 
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
@@ -77,7 +103,7 @@ public class Main {
                 return;
             }
 
-            printHomeGame(response.body(), "138810");
+            printHomeGame(response.body(), teamId);
 
         } catch (IOException e) {
             System.out.println("Could not access TheSportsDB. Check connection and try again.");
