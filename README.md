@@ -56,6 +56,24 @@ To run this dashboard, you will need JDK 11 or newer, GIT, and curl
    java -cp gson.jar src/Main.java
    ```
 
+## Example Run
+The following is an example when the Dashboard is running. The output will depend on the SportsDB API when you run the dashboard.
+
+
+```text
+Purdue Sports Dashboard
+1. Purdue Men's Basketball
+2. Purdue Football
+3. Save a favorite team
+4. Look up favorite team's game
+0. Exit
+Choose an option: 1
+Opponent: Iowa
+Local date: 2026-12-01
+Local time: TBD
+Venue: Mackey Arena
+```
+
 
 ## Demo
 
