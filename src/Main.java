@@ -17,7 +17,8 @@ import java.nio.file.Path;
 
 
 public class Main {
-
+    
+//used AI to understand how to write to a file on the user's computer
     private static final Path FAVORITE_FILE = Path.of(System.getProperty("user.home"), ".purdue-sports-favorite");
 
     private static void printHomeGame(String json, String teamId) {
@@ -32,6 +33,8 @@ public class Main {
 
             JsonArray events = eventData.getAsJsonArray();
 
+            //is an enhanced for loop that goes through all of the events in the API
+            //checks to make sure that teamID is equal to purdue home id
             for (JsonElement event : events) {
                 JsonObject game = event.getAsJsonObject();
 
@@ -49,7 +52,7 @@ public class Main {
             System.out.println("Could not read the schedule from TheSportsDB.");
         }
     }
-
+//used AI to understand how to write Json and readField
     private static String readField(JsonObject game, String field, String fallback) {
         JsonElement value = game.get(field);
 
@@ -112,7 +115,7 @@ public class Main {
             System.out.println("Please choose 1 or 2 to save a favorite.");
             return;
         }
-
+//Used AI to understand how to save favorite team to user's file
         try {
             Files.writeString(FAVORITE_FILE, teamId);
             System.out.println("Favorite saved.");
@@ -147,7 +150,7 @@ public class Main {
     private static void showNextHomeGame(String teamId) {
         String url = "https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=" + teamId;
 
-
+//Used AI to understand HttpClient/HttpRequest
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).timeout(Duration.ofSeconds(15)).GET().build();
