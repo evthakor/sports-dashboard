@@ -37,3 +37,29 @@ System Diagram: https://app.diagrams.net/#G1j2wekB8lyl_yJB2IokWvDyRWOGbj7Yb-#%7B
 7) Final Test for the program
 
 
+## Setup and Run
+
+To run this dashboard, you will need JDK 11 or newer, GIT, and curl
+
+1) First, clone the repo and open it:
+   ```bash
+   git clone https://github.com/evthakor/sports-dashboard.git
+   cd sports-dashboard
+   ```
+2) Next Download GSON:
+   ```bash
+   curl -fL https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar -o gson.jar
+   ```
+
+3) Finally, you can run the dashboard with this line of code:
+   ```bash
+   java -cp gson.jar src/Main.java
+   ```
+
+
+## Demo
+
+[Purdue Sports Dashboard Walkthrough](https://www.youtube.com/watch?v=RvzfciF018o)
+
+
+
