@@ -66,6 +66,7 @@ public class Main {
 
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
+            //always prints the menu
             while (true) {
                 System.out.println("\nPurdue Sports Dashboard");
                 System.out.println("1. Purdue Men's Basketball");
@@ -80,7 +81,7 @@ public class Main {
                 }
 
                 String choice = scanner.nextLine().trim();
-
+//choice selected by user has certain outcome
                 if (choice.equals("1")) {
                     showNextHomeGame("138810");
                 } else if (choice.equals("2")) {
@@ -104,9 +105,10 @@ public class Main {
         }
     }
 
+    //method saves the user favorite team to a file on their computer
     private static void saveFavorite(String choice) {
         String teamId;
-
+//team id for purdue home team (1 is basketball, 2 is football)
         if (choice.equals("1")) {
             teamId = "138810";
         } else if (choice.equals("2")) {
@@ -123,7 +125,7 @@ public class Main {
             System.out.println("Could not save your favorite.");
         }
     }
-
+//this method shows the favorite team stored by the user on a previous attempt
     private static void showFavorite() {
         try {
             String teamId = Files.readString(FAVORITE_FILE).trim();
